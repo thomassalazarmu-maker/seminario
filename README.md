@@ -71,6 +71,8 @@ pip install -r requirements.txt
 pytest
 ```
 
+Si `pytest` no se reconoce como comando (pasa en Windows), usa `python -m pytest`.
+
 ## Uso de IA
 
 El registro de las sugerencias del asistente está en [`bitacora_ia.md`](bitacora_ia.md).
