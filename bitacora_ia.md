@@ -65,7 +65,7 @@ Asistente usado: Claude (Anthropic), modo chat
 La primera versión del código validaba el id con `isinstance(socio_id, int)`. La prueba `test_socio_id_invalido[True]` falló porque en Python `True` es un entero y la función lanzó `SocioNoExiste` en lugar de `ValueError`. Lo corregí excluyendo `bool` en la validación y, al refactorizar, lo dejé documentado con un comentario en `_es_entero_positivo`.
 
 ## Reflexión final (5 a 8 líneas)
-
+hola profe:
 El asistente me ayudó sobre todo a escoger una historia pequeña y a armar el contrato y las pruebas.
 Escribir las pruebas antes del código me sirvió, porque así pude revisar lo que generó el asistente en vez de confiar a ciegas.
 Mis pruebas atraparon un error: el código aceptaba `True` como id de socio porque en Python `True` es un entero.
