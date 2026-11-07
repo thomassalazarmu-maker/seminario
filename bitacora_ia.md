@@ -66,4 +66,8 @@ La primera versión del código validaba el id con `isinstance(socio_id, int)`. 
 
 ## Reflexión final (5 a 8 líneas)
 
-El asistente me ayudó más a ordenar el trabajo: me propuso una historia pequeña (HU-04), me ayudó a escribir el contrato con sus casos límite y generó la primera versión del código y del refactor. Lo que más valoro es que las pruebas estaban escritas antes, así que pude comprobar el código del asistente en vez de confiar en él. El error que atraparon mis pruebas fue que la primera versión aceptaba `True` como id de socio, porque en Python `True` es un entero; la prueba `test_socio_id_invalido[True]` falló y lo corregí. También rechacé la idea de conectar la función a la base de datos, porque mezclaba la regla de negocio con el almacenamiento. En la próxima funcionalidad empezaría antes, para no hacerlo todo el último día, y leería y probaría a mano cada parte del código que genere el asistente antes de aceptarla, para poder explicarla sin ayuda. Además, anotaría la bitácora a medida que avanzo en lugar de reconstruirla al final.
+El asistente me ayudó sobre todo a escoger una historia pequeña y a armar el contrato y las pruebas.
+Escribir las pruebas antes del código me sirvió, porque así pude revisar lo que generó el asistente en vez de confiar a ciegas.
+Mis pruebas atraparon un error: el código aceptaba `True` como id de socio porque en Python `True` es un entero.
+Rechacé conectar la función a la base de datos para no mezclar la regla de negocio con el almacenamiento.
+La próxima vez empezaría antes, leería cada parte del código antes de aceptarla y llenaría la bitácora mientras trabajo.
