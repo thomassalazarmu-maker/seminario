@@ -65,9 +65,38 @@ Asistente usado: Claude (Anthropic), modo chat
 La primera versión del código validaba el id con `isinstance(socio_id, int)`. La prueba `test_socio_id_invalido[True]` falló porque en Python `True` es un entero y la función lanzó `SocioNoExiste` en lugar de `ValueError`. Lo corregí excluyendo `bool` en la validación y, al refactorizar, lo dejé documentado con un comentario en `_es_entero_positivo`.
 
 ## Reflexión final (5 a 8 líneas)
-hola profe:
+
 El asistente me ayudó sobre todo a escoger una historia pequeña y a armar el contrato y las pruebas.
 Escribir las pruebas antes del código me sirvió, porque así pude revisar lo que generó el asistente en vez de confiar a ciegas.
 Mis pruebas atraparon un error: el código aceptaba `True` como id de socio porque en Python `True` es un entero.
 Rechacé conectar la función a la base de datos para no mezclar la regla de negocio con el almacenamiento.
 La próxima vez empezaría antes, leería cada parte del código antes de aceptarla y llenaría la bitácora mientras trabajo.
+
+## Entradas de la semana 6
+
+### Entrada 6
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** Le pedí a Claude una segunda revisión de `asistencia.py`, las pruebas y `requirements.txt` con los criterios de la semana, una tabla de hallazgos con línea y severidad, y la separación entre problemas seguros y sospechas.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Entregó 6 hallazgos reales y 3 sospechas; descarté 2 como falsos positivos (`True` como id y la inyección SQL) y dejé 1 como riesgo condicional documentado.
+- **Verificación:** Leí cada línea citada. Comprobé en consola que `registrar_asistencia` con `date(2026, 11, 7)` y con un texto lanza `AttributeError`. Busqué claves en el historial con `git log -p`. El informe está en `revision_seguridad.md`.
+- **Commit relacionado:** «Completa datos del informe»
+
+### Entrada 7
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** Claude propuso validar `ahora` con `isinstance(ahora, datetime)` y lanzar `ValueError`, y agregar dos pruebas nuevas: `ahora` inválido y membresía que aún no empieza.
+- **Decisión:** Aceptada
+- **Por qué:** El error `AttributeError` no está en el contrato de la función, y un `date` o un texto no deberían llegar hasta `.date()`. La validación no cambia el comportamiento de ningún caso válido.
+- **Verificación:** Las 15 pruebas originales no se tocaron (`git diff` de `tests/` solo muestra líneas agregadas). Corrí `pytest`: pasan las 19 pruebas (15 originales y 4 nuevas) y `ruff` queda sin avisos.
+- **Commit relacionado:** a3af5af «Aplica correcciones de revisión»
+
+### Entrada 8
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** Claude señaló que `registrar_asistencia` no verifica el rol del entrenador y que una forma de corregirlo sería agregar un parámetro `rol` obligatorio.
+- **Decisión:** Rechazada por ahora
+- **Por qué:** El rol viene de la autenticación, que está en la capa de API (otra semana), y un parámetro obligatorio rompería las 15 pruebas originales, que no puedo modificar. Queda como pendiente H-01 con su plan en el informe.
+- **Verificación:** Confirmé que todas las pruebas llaman la función con cuatro argumentos. No usé agente de código en esta tarea.
+- **Commit relacionado:** «Completa datos del informe»
