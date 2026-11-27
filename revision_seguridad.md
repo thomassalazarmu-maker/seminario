@@ -51,7 +51,7 @@ Commit revisado: 16e63e3
 | `ahora` no se valida (H-02) | Real | En consola, `registrar_asistencia` con `date(2026, 11, 7)` y con un texto lanza `AttributeError` |
 | `pytest>=8.0` sin versión fija (H-03) | Real al revisar el commit 16e63e3 | En ese commit `requirements.txt` usaba `>=8.0`; después se fijó en `pytest==9.2.0` |
 | Docstrings que faltan (H-04) y línea larga (H-05) | Real | Revisé el archivo; la línea 37 mide 101 caracteres |
-| Sospecha: `True` pasa como `socio_id` | Falso positivo | La línea 33 excluye `bool` y la prueba `test_socio_id_invalido[True]` lo cubre |
+| Sospecha: `True` pasa como `socio_id` | Falso positivo | La línea 33 excluye `bool` y la prueba `test_socio_id_invalido` con el valor `True` lo cubre |
 | Sospecha: inyección SQL | Falso positivo (no aplica) | Busqué `sql`, `execute` y `select` en el código: no hay base de datos |
 | Sospecha: `ahora.date()` con zona horaria distinta a la local puede correr la fecha un día | Real, condicional | Depende de quién llame la función; lo dejé documentado en el docstring y como pendiente |
 
