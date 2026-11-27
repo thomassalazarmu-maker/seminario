@@ -78,3 +78,17 @@ def test_membresia_no_activa_se_rechaza():
     m = membresia(estado="suspendida")
     with pytest.raises(MembresiaVencida):
         registrar_asistencia(12, SOCIOS, [m], AHORA)
+
+
+# --- Pruebas de la revisión de la semana 6 (H-02 y abuso de vigencia) ---
+
+@pytest.mark.parametrize("ahora", [date(2026, 11, 7), "2026-11-07 18:00", None])
+def test_ahora_que_no_es_datetime_se_rechaza(ahora):
+    with pytest.raises(ValueError):
+        registrar_asistencia(12, SOCIOS, [membresia()], ahora)
+
+
+def test_membresia_que_aun_no_empieza_se_rechaza():
+    m = membresia(inicio=date(2026, 11, 8))
+    with pytest.raises(MembresiaVencida):
+        registrar_asistencia(12, SOCIOS, [m], AHORA)
