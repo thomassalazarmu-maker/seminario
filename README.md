@@ -63,6 +63,10 @@ pytest
 
 Si `pytest` no se reconoce como comando (pasa en Windows), usa `python -m pytest`.
 
+GitHub Actions ejecuta las pruebas y Ruff en Python 3.10 y 3.14 al hacer push o
+abrir/actualizar un pull request. También se puede iniciar manualmente desde la
+pestaña **Actions** del repositorio.
+
 Análisis estático y de dependencias:
 
 ```
